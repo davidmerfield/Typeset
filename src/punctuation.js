@@ -3,7 +3,12 @@ module.exports = (text) => {
   // N Dash
   // https://en.wikipedia.org/wiki/Dash#En_dash
   // This is before M Dash because we want to handle number ranges as a special case before the more general fixes below.
-  text = text.replace(/(\d+)\s?-\s?(\d+)/g, "$1&thinsp;&ndash;&thinsp;$2");
+  // Skip numbers that are part of a longer sequence, such as dates (2026-12-03),
+  // version numbers (1-2-3, 1.2-3) and identifiers (ABC-123), which use hyphens.
+  text = text.replace(
+    /(?<![\w\-–]|\d\.)(\d+)\s?-\s?(\d+)(?![\w\-–]|\.\d)/g,
+    "$1&thinsp;&ndash;&thinsp;$2"
+  );
   text = text.replace(/(\d+)\s?–\s?(\d+)/g, "$1&thinsp;&ndash;&thinsp;$2");
   text = text.replace(/(\d+)\s?&mdash;\s?(\d+)/g, "$1&thinsp;&ndash;&thinsp;$2");
 
