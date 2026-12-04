@@ -49,4 +49,16 @@ describe("Punctuation", () => {
       '<p>Students spend 1&thinsp;&ndash;&thinsp;2 hours per night reading. By Monday, they should have read pages 79&thinsp;&ndash;&thinsp;113.</p>'
     );
   });
+  it("should not replace hyphens inside dates, version numbers or identifiers", () => {
+    const html =
+      "<p>Released 2026-12-03 as version 1-2-3 (1.2-3), ticket ABC-123, COVID-19.</p>";
+    expect(punc(html)).to.equal(html);
+  });
+
+  it("should still replace hyphens in ranges next to punctuation", () => {
+    const html = "<p>See pages 10-12. Open (9-5), 1990-1995, and 2026 - 2027!</p>";
+    expect(punc(html)).to.equal(
+      "<p>See pages 10&thinsp;&ndash;&thinsp;12. Open (9&thinsp;&ndash;&thinsp;5), 1990&thinsp;&ndash;&thinsp;1995, and 2026&thinsp;&ndash;&thinsp;2027!</p>"
+    );
+  });
 });
